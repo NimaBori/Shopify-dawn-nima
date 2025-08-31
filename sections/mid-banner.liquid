@@ -1,22 +1,28 @@
-<section class="mid-banner" style="height: {{ section.settings.banner_height }}px;">
-  <div class="mid-banner__image">
-    {% if section.settings.banner_image != blank %}
-      <img
-        src="{{ section.settings.banner_image | image_url: width: 1600 }}"
-        alt="{{ section.settings.banner_heading }}"
-        style="width: 100%; height: 100%; object-fit: cover;"
-      >
+<div
+  class="mid-banner"
+  style="
+    {% if section.settings.desktop_height != blank %}
+      height: {{ section.settings.desktop_height }};
     {% endif %}
+  "
+>
+  <div class="mid-banner__image">
+    <img
+      src="{{ section.settings.banner_image | image_url: width: 1600 }}"
+      alt="{{ section.settings.banner_heading | escape }}"
+      style="width:100%; height:100%; object-fit:cover;"
+    >
   </div>
 
-  <div class="mid-banner__content mid-banner__content--{{ section.settings.text_alignment }}">
+  <div class="mid-banner__content mid-banner__content--{{ section.settings.content_alignment }}">
     {% if section.settings.banner_heading != blank %}
-      <h2 style="color: {{ section.settings.heading_color }};">
+      <h2 style="color: {{ section.settings.heading_color }}">
         {{ section.settings.banner_heading }}
       </h2>
     {% endif %}
+
     {% if section.settings.banner_subheading != blank %}
-      <p style="color: {{ section.settings.subheading_color }};">
+      <p style="color: {{ section.settings.subheading_color }}">
         {{ section.settings.banner_subheading }}
       </p>
     {% endif %}
@@ -25,58 +31,60 @@
       <a
         href="{{ section.settings.cta_link }}"
         class="mid-banner__cta"
-        style="background-color: {{ section.settings.cta_bg_color }}; color: {{ section.settings.cta_text_color }};"
+        style="background: {{ section.settings.cta_bg_color }}; color: {{ section.settings.cta_text_color }};"
       >
         {{ section.settings.cta_label }}
       </a>
     {% endif %}
   </div>
-</section>
+</div>
 
 <style>
+  @media (max-width: 767px) {
+    .mid-banner {
+      {% if section.settings.mobile_height != blank %}
+        height: {{ section.settings.mobile_height }} !important;
+      {% endif %}
+    }
+  }
+
   .mid-banner {
     position: relative;
     overflow: hidden;
   }
 
-  .mid-banner__image img {
-    display: block;
-  }
-
   .mid-banner__content {
     position: absolute;
     top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translateY(-50%);
     text-align: center;
-    width: 90%;
-    max-width: 800px;
+    width: 100%;
+    padding: 1rem;
   }
 
   .mid-banner__content--left {
     text-align: left;
-    transform: translate(-50%, -50%);
+    left: 5%;
   }
 
   .mid-banner__content--center {
     text-align: center;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 
   .mid-banner__content--right {
     text-align: right;
-    transform: translate(-50%, -50%);
+    right: 5%;
   }
 
   .mid-banner__cta {
     display: inline-block;
-    margin-top: 15px;
-    padding: 10px 20px;
-    border-radius: 5px;
+    padding: 0.75rem 1.5rem;
+    margin-top: 1rem;
+    border-radius: 4px;
     text-decoration: none;
-  }
-
-  .mid-banner__cta:hover {
-    opacity: 0.9;
+    font-weight: 600;
   }
 </style>
 
@@ -91,65 +99,75 @@
     },
     {
       "type": "text",
-      "id": "banner_heading",
-      "label": "Heading"
+      "id": "desktop_height",
+      "label": "Desktop banner height",
+      "default": "60vh",
+      "info": "Supports any CSS unit (px, vh, %, em, etc.)"
     },
     {
-      "type": "color",
-      "id": "heading_color",
-      "label": "Heading Color",
-      "default": "#ffffff"
+      "type": "text",
+      "id": "mobile_height",
+      "label": "Mobile banner height",
+      "default": "40vh",
+      "info": "Supports any CSS unit (px, vh, %, em, etc.)"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading",
+      "label": "Heading",
+      "default": "Mid Banner Heading"
     },
     {
       "type": "text",
       "id": "banner_subheading",
-      "label": "Subheading"
+      "label": "Subheading",
+      "default": "Your subheading here"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
     },
     {
       "type": "color",
       "id": "subheading_color",
-      "label": "Subheading Color",
+      "label": "Subheading color",
+      "default": "#333333"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA button label",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA button link"
+    },
+    {
+      "type": "color",
+      "id": "cta_bg_color",
+      "label": "CTA background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "cta_text_color",
+      "label": "CTA text color",
       "default": "#ffffff"
     },
     {
-      "type": "number",
-      "id": "banner_height",
-      "label": "Banner height (px)",
-      "default": 400
-    },
-    {
       "type": "select",
-      "id": "text_alignment",
-      "label": "Text Alignment",
+      "id": "content_alignment",
+      "label": "Content alignment",
       "default": "center",
       "options": [
         { "value": "left", "label": "Left" },
         { "value": "center", "label": "Center" },
         { "value": "right", "label": "Right" }
       ]
-    },
-    {
-      "type": "text",
-      "id": "cta_label",
-      "label": "CTA Button Label",
-      "default": "Learn More"
-    },
-    {
-      "type": "url",
-      "id": "cta_link",
-      "label": "CTA Button Link"
-    },
-    {
-      "type": "color",
-      "id": "cta_bg_color",
-      "label": "CTA Background Color",
-      "default": "#111111"
-    },
-    {
-      "type": "color",
-      "id": "cta_text_color",
-      "label": "CTA Text Color",
-      "default": "#ffffff"
     }
   ],
   "presets": [
