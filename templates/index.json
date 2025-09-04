@@ -77,6 +77,24 @@
         "padding_bottom": 36
       }
     },
+    "mid_banner_eCNTYY": {
+      "type": "mid-banner",
+      "name": "Mid Banner",
+      "settings": {
+        "banner_image": "shopify://shop_images/IMG_4167.jpg",
+        "desktop_height": "30vh",
+        "mobile_height": "10vh",
+        "banner_heading": "Mid Banner Heading",
+        "banner_subheading": "Your subheading here",
+        "heading_color": "#000000",
+        "subheading_color": "#333333",
+        "cta_label": "Buy Now",
+        "cta_link": "shopify://products/item-1",
+        "cta_bg_color": "#000000",
+        "cta_text_color": "#ffffff",
+        "content_alignment": "left"
+      }
+    },
     "collection_list_qpe8rD": {
       "type": "collection-list",
       "blocks": {
@@ -115,6 +133,7 @@
   "order": [
     "image_banner",
     "featured_collection",
+    "mid_banner_eCNTYY",
     "collection_list_qpe8rD"
   ]
 }

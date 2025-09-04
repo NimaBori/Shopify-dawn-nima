@@ -21,6 +21,13 @@
             "menu": "footer"
           }
         },
+        "link_list_4jfnfV": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Company",
+            "menu": "company"
+          }
+        },
         "text_QPqKnw": {
           "type": "text",
           "settings": {
@@ -31,7 +38,11 @@
       },
       "block_order": [
         "link_list_eTpX83",
+        "link_list_4jfnfV",
         "text_QPqKnw"
+      ],
+      "custom_css": [
+        "a {text-decoration: none;}"
       ],
       "settings": {
         "color_scheme": "scheme-1",
